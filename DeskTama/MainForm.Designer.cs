@@ -1,0 +1,88 @@
+﻿namespace DeskTama
+{
+    partial class MainForm
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+            PicTama = new PictureBox();
+            BtMenu = new Button();
+            TimeMouseHover = new System.Windows.Forms.Timer(components);
+            TimeLife = new System.Windows.Forms.Timer(components);
+            ((System.ComponentModel.ISupportInitialize)PicTama).BeginInit();
+            SuspendLayout();
+            // 
+            // PicTama
+            // 
+            PicTama.BackgroundImage = (Image)resources.GetObject("PicTama.BackgroundImage");
+            PicTama.Location = new Point(12, 12);
+            PicTama.Name = "PicTama";
+            PicTama.Size = new Size(150, 150);
+            PicTama.TabIndex = 0;
+            PicTama.TabStop = false;
+            PicTama.MouseDown += PicTama_MouseDown;
+            PicTama.MouseMove += PicTama_MouseMove;
+            PicTama.MouseUp += PicTama_MouseUp;
+            // 
+            // BtMenu
+            // 
+            BtMenu.Location = new Point(168, 112);
+            BtMenu.Name = "BtMenu";
+            BtMenu.Size = new Size(50, 50);
+            BtMenu.TabIndex = 1;
+            BtMenu.Text = "MENU";
+            BtMenu.UseVisualStyleBackColor = true;
+            BtMenu.Visible = false;
+            BtMenu.Click += BtMenu_Click;
+            // 
+            // TimeMouseHover
+            // 
+            TimeMouseHover.Tick += TimeMouseHover_Tick;
+            // 
+            // MainForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(BtMenu);
+            Controls.Add(PicTama);
+            Name = "MainForm";
+            Text = "Form1";
+            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)PicTama).EndInit();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private PictureBox PicTama;
+        private Button BtMenu;
+        private System.Windows.Forms.Timer TimeMouseHover;
+        private System.Windows.Forms.Timer TimeLife;
+    }
+}
