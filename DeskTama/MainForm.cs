@@ -6,8 +6,8 @@ namespace DeskTama
         Point dragOffset;
         private MenuForm WindowMenu = new MenuForm();
         bool BtMenuClicked = false;
+        PetStatus petStatus = new PetStatus();
 
-        //생성자
         public MainForm()
         {
             InitializeComponent();
@@ -36,14 +36,12 @@ namespace DeskTama
             TimeMouseHover.Start();
             BtMenu.Visible = false;
         }
-        //실행될때
         private void Form1_Load(object sender, EventArgs e)
         {
             var wa = Screen.FromControl(this).WorkingArea;
             Location = new Point(wa.Left + (wa.Width - Width) / 2,
                                  wa.Bottom - PicTama.Height);
         }
-        //esc누르면 꺼짐
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape)
@@ -51,7 +49,6 @@ namespace DeskTama
                 this.Close();
             }
         }
-        //이미지 잡기
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left) return;
@@ -59,7 +56,6 @@ namespace DeskTama
             dragOffset = new Point(Cursor.Position.X - Left, Cursor.Position.Y - Top);
             PicTama.Capture = true;
         }
-        //이미지 드래그
         private void PicTama_MouseMove(object sender, MouseEventArgs e)
         {
             if (!dragging) return;
@@ -75,7 +71,6 @@ namespace DeskTama
             Location = new Point(x, y);
             if (BtMenuClicked) PositionMenu();
         }
-        //이미지 드롭
         private void PicTama_MouseUp(object sender, MouseEventArgs e)
         {
             dragging = false;

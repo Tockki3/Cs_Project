@@ -6,48 +6,81 @@ namespace DeskTama
 {
     internal class PetStatus
     {
-        int hunger = 50;
-        int maxHunger = 100;
-        int fun = 50;
-        int maxFun = 100;
-        int durty = 50;
-        int maxDurty = 100;
-        int happy = 50;
-        int maxHappy = 100;
-        int age;
-        int eveStep;
-        PetStatus()
+        public int Hunger { get; private set; } = 50;
+        public int MaxHunger { get; private set; } = 100;
+        public int Fun { get; private set; } = 50;
+        public int MaxFun { get; private set; } = 100;
+        public int Clean { get; private set; } = 50;
+        public int MaxClean { get; private set; } = 100;
+        public int Happy { get; private set; } = 50;
+        public int MaxHappy { get; private set; } = 100;
+        public int Age;
+        public int EveStep;
+
+        private void ClampStats()
         {
-            hunger = Math.Clamp(hunger, 0, maxHunger);
-            fun = Math.Clamp(fun, 0, maxFun);
-            durty = Math.Clamp(durty, 0, maxDurty);
-            happy = Math.Clamp(happy, 0, maxHappy);
+            Hunger = Math.Clamp(Hunger, 0, MaxHunger);
+            Fun = Math.Clamp(Fun, 0, MaxFun);
+            Clean = Math.Clamp(Clean, 0, MaxClean);
+            Happy = Math.Clamp(Happy, 0, MaxHappy);
         }
-        void feed()
+        public void feed()
         {
-            if(hunger < 20)
+            if (Hunger < 20)
             {
-                hunger += 20;
-                happy += 15;
-            }else if(hunger >=20 && hunger < 60)
-            {
-                hunger += 20;
-                happy += 5;
-            }else if(hunger >= 60 && hunger < 80)
-            {
-                hunger += 20;
-            }else if(hunger >= 80)
-            {
-                happy -= 10;
+                Hunger += 20;
+                Happy += 15;
             }
+            else if (Hunger < 60)
+            {
+                Hunger += 20;
+                Happy += 5;
+            }
+            else if (Hunger < 80)
+            {
+                Hunger += 20;
+            }
+            else
+            {
+                Happy -= 10;
+            }
+            ClampStats();
         }
-        void play()
+        public void play()
         {
-
+            if (Fun < 20)
+            {
+                Fun += 20;
+                Happy += 15;
+            }
+            else if (Fun < 60)
+            {
+                Fun += 20;
+                Happy += 5;
+            }
+            else if (Fun < 80)
+            {
+                Fun += 20;
+            }
+            ClampStats();
         }
-        void wash()
+        public void wash()
         {
-
+            if (Clean < 20)
+            {
+                Clean += 20;
+                Happy += 15;
+            }
+            else if (Clean < 60)
+            {
+                Clean += 20;
+                Happy += 5;
+            }
+            else if (Clean < 100)
+            {
+                Clean += 20;
+            }
+            ClampStats();
         }
     }
 }

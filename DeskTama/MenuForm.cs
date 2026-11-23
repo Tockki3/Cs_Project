@@ -16,7 +16,6 @@ namespace DeskTama
             FormBorderStyle = FormBorderStyle.None;
             TopMost = true;
             BackColor = Color.Magenta;
-            
         }
     }
 }
