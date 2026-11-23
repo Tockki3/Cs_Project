@@ -10,12 +10,12 @@ namespace DeskTama
 {
     public partial class MenuForm : Form
     {
-        public MenuForm()
+        public MenuForm(PetStatus status)
         {
             InitializeComponent();
             FormBorderStyle = FormBorderStyle.None;
             TopMost = true;
-            BackColor = Color.Magenta;
+            BackColor = Color.DarkGray;
         }
     }
 }

@@ -4,13 +4,14 @@ namespace DeskTama
     {
         bool dragging;
         Point dragOffset;
-        private MenuForm WindowMenu = new MenuForm();
-        bool BtMenuClicked = false;
         PetStatus petStatus = new PetStatus();
+        private MenuForm WindowMenu;
+        bool BtMenuClicked = false;
 
         public MainForm()
         {
             InitializeComponent();
+            WindowMenu = new MenuForm(petStatus);
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             TopMost = true;

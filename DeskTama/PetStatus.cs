@@ -4,7 +4,7 @@ using System.Text;
 
 namespace DeskTama
 {
-    internal class PetStatus
+    public class PetStatus
     {
         public int Hunger { get; private set; } = 50;
         public int MaxHunger { get; private set; } = 100;
