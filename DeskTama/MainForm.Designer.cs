@@ -32,8 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             PicTama = new PictureBox();
             BtMenu = new Button();
-            TimeMouseHover = new System.Windows.Forms.Timer(components);
             TimeLife = new System.Windows.Forms.Timer(components);
+            timerMouse = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)PicTama).BeginInit();
             SuspendLayout();
             // 
@@ -46,6 +46,8 @@
             PicTama.TabIndex = 0;
             PicTama.TabStop = false;
             PicTama.MouseDown += PicTama_MouseDown;
+            PicTama.MouseEnter += PicTama_MouseEnter;
+            PicTama.MouseLeave += PicTama_MouseLeave;
             PicTama.MouseMove += PicTama_MouseMove;
             PicTama.MouseUp += PicTama_MouseUp;
             // 
@@ -59,10 +61,18 @@
             BtMenu.UseVisualStyleBackColor = true;
             BtMenu.Visible = false;
             BtMenu.Click += BtMenu_Click;
+            BtMenu.MouseEnter += BtMenu_MouseEnter;
+            BtMenu.MouseLeave += BtMenu_MouseLeave;
             // 
-            // TimeMouseHover
+            // TimeLife
             // 
-            TimeMouseHover.Tick += TimeMouseHover_Tick;
+            TimeLife.Interval = 1000;
+            TimeLife.Tick += TimeLife_Tick;
+            // 
+            // timerMouse
+            // 
+            timerMouse.Interval = 200;
+            timerMouse.Tick += timerMouse_Tick;
             // 
             // MainForm
             // 
@@ -73,7 +83,6 @@
             Controls.Add(PicTama);
             Name = "MainForm";
             Text = "Form1";
-            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)PicTama).EndInit();
             ResumeLayout(false);
         }
@@ -82,7 +91,7 @@
 
         private PictureBox PicTama;
         private Button BtMenu;
-        private System.Windows.Forms.Timer TimeMouseHover;
         private System.Windows.Forms.Timer TimeLife;
+        private System.Windows.Forms.Timer timerMouse;
     }
 }

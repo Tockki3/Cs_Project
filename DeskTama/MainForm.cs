@@ -2,109 +2,113 @@ namespace DeskTama
 {
     public partial class MainForm : Form
     {
-        bool dragging;
-        Point dragOffset;
-        PetStatus petStatus = new PetStatus();
-        private MenuForm WindowMenu;
-        bool BtMenuClicked = false;
-
+        bool isDragging = false;
+        bool isMouseEnter = false;
+        bool isClicked = false;
+        Point dragPoint;
+        MenuForm menuform;
+        PetStatus petstatus;
         public MainForm()
         {
             InitializeComponent();
-            WindowMenu = new MenuForm(petStatus);
             FormBorderStyle = FormBorderStyle.None;
-            ShowInTaskbar = false;
-            TopMost = true;
-            DoubleBuffered = true;
-            StartPosition = FormStartPosition.Manual;
-
-            BackColor = Color.Magenta;
-            TransparencyKey = Color.Magenta;
-
-            // 폼 크기를 이미지 + 버튼 영역에 맞춤
-            PicTama.Location = new Point(0, 0);
-            BtMenu.Left = PicTama.Right;
-            BtMenu.Top = PicTama.Bottom - BtMenu.Height;
-            ClientSize = new Size(PicTama.Width + BtMenu.Width, PicTama.Height);
-
-            KeyPreview = true;
-            KeyDown += Form1_KeyDown;
-            PicTama.BackColor = Color.Transparent;
-
-            WindowMenu.StartPosition = FormStartPosition.Manual;
-
-            TimeMouseHover.Interval = 30;
-            TimeMouseHover.Start();
-            BtMenu.Visible = false;
+            BackColor = Color.DarkGray;
+            TransparencyKey = Color.DarkGray;
+            petstatus = new PetStatus();
+            menuform = new MenuForm(petstatus);
+            menuform.StartPosition = FormStartPosition.Manual;
+            menuform.menuUpdate();
         }
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            var wa = Screen.FromControl(this).WorkingArea;
-            Location = new Point(wa.Left + (wa.Width - Width) / 2,
-                                 wa.Bottom - PicTama.Height);
-        }
-        private void Form1_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Escape)
-            {
-                this.Close();
-            }
-        }
+
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button != MouseButtons.Left) return;
-            dragging = true;
-            dragOffset = new Point(Cursor.Position.X - Left, Cursor.Position.Y - Top);
-            PicTama.Capture = true;
+            isDragging = true;
+            dragPoint = e.Location;
         }
+
         private void PicTama_MouseMove(object sender, MouseEventArgs e)
         {
-            if (!dragging) return;
-            var sb = Screen.FromControl(this).Bounds;
-
-            int x = Cursor.Position.X - dragOffset.X;
-            int y = Cursor.Position.Y - dragOffset.Y;
-
-            x = Math.Max(sb.Left, Math.Min(x, sb.Right - Width));
-            // 이미지(PicTama.Height)만 화면 안에 있으면 됨 → 버튼 영역은 밖으로 나가도 OK
-            y = Math.Max(sb.Top, Math.Min(y, sb.Bottom - PicTama.Height));
-
-            Location = new Point(x, y);
-            if (BtMenuClicked) PositionMenu();
-        }
-        private void PicTama_MouseUp(object sender, MouseEventArgs e)
-        {
-            dragging = false;
-
-            var wa = Screen.FromControl(this).WorkingArea;
-            if (Top + PicTama.Height > wa.Bottom)
+            if (!isDragging)
             {
-                Top = wa.Bottom - PicTama.Height;
-                if (BtMenuClicked) PositionMenu();
+                return;
+            }
+            Rectangle area = Screen.FromControl(this).WorkingArea;
+            Point currentPoint = PointToScreen(e.Location);
+
+            int newX = currentPoint.X - dragPoint.X;
+            int newY = currentPoint.Y - dragPoint.Y;
+
+            newX = Math.Clamp(newX, area.Left, area.Right - PicTama.Width);
+            newY = Math.Clamp(newY, area.Top, area.Bottom - PicTama.Height);
+
+            Location = new Point(newX, newY);
+
+            if (isClicked)
+            {
+                menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
             }
         }
-        private void PositionMenu()
+
+        private void PicTama_MouseUp(object sender, MouseEventArgs e)
         {
-            var wa = Screen.FromControl(this).WorkingArea;
-            int menuX = Left + (PicTama.Width - WindowMenu.Width) / 2;
-            int menuY = Top - WindowMenu.Height;
-
-            if (menuY < wa.Top)
-                menuY = Top + PicTama.Height;
-
-            menuX = Math.Max(wa.Left, Math.Min(menuX, wa.Right - WindowMenu.Width));
-            WindowMenu.Location = new Point(menuX, menuY);
+            isDragging = false;
         }
+
+        private void PicTama_MouseEnter(object sender, EventArgs e)
+        {
+            isMouseEnter = true;
+            timerMouse.Stop();
+            BtMenu.Visible = true;
+        }
+
+        private void PicTama_MouseLeave(object sender, EventArgs e)
+        {
+            isMouseEnter = false;
+            timerMouse.Start();
+        }
+
+        private void BtMenu_MouseEnter(object sender, EventArgs e)
+        {
+            isMouseEnter = true;
+            timerMouse.Stop();
+            BtMenu.Visible = true;
+        }
+
+        private void BtMenu_MouseLeave(object sender, EventArgs e)
+        {
+            isMouseEnter = false;
+            timerMouse.Start();
+        }
+
         private void BtMenu_Click(object sender, EventArgs e)
         {
-            BtMenuClicked = !BtMenuClicked;
-            if (BtMenuClicked) { PositionMenu(); WindowMenu.Show(this); }
-            else WindowMenu.Hide();
+            if (isClicked)
+            {
+                menuform.Hide();
+                isClicked = false;
+
+            }
+            else
+            {
+                menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
+                menuform.Show();
+                isClicked = true;
+            }
         }
-        private void TimeMouseHover_Tick(object sender, EventArgs e)
+
+        private void timerMouse_Tick(object sender, EventArgs e)
         {
-            Point cursor = PointToClient(Cursor.Position);
-            BtMenu.Visible = dragging || ClientRectangle.Contains(cursor);
+            if (!isMouseEnter)
+            {
+                BtMenu.Visible = false;
+            }
+            timerMouse.Stop();
+        }
+
+        private void TimeLife_Tick(object sender, EventArgs e)
+        {
+            petstatus.timeUpdate();
+            menuform.menuUpdate();
         }
     }
 }

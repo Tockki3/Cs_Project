@@ -10,12 +10,39 @@ namespace DeskTama
 {
     public partial class MenuForm : Form
     {
+        PetStatus status;
         public MenuForm(PetStatus status)
         {
             InitializeComponent();
+            this.status = status;
             FormBorderStyle = FormBorderStyle.None;
-            TopMost = true;
             BackColor = Color.DarkGray;
+            menuUpdate();
+        }
+        public void menuUpdate()
+        {
+            pbHunger.Value = status.Hunger;
+            pbFun.Value = status.Fun;
+            pbClean.Value = status.Clean;
+            pbHappy.Value = status.Happy;
+        }
+
+        private void btFeed_Click(object sender, EventArgs e)
+        {
+            status.feed();
+            menuUpdate();
+        }
+
+        private void btPlay_Click(object sender, EventArgs e)
+        {
+            status.play();
+            menuUpdate();
+        }
+
+        private void btWash_Click(object sender, EventArgs e)
+        {
+            status.wash();
+            menuUpdate();
         }
     }
 }
