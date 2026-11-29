@@ -40,7 +40,7 @@
             // PicTama
             // 
             PicTama.BackgroundImage = (Image)resources.GetObject("PicTama.BackgroundImage");
-            PicTama.Location = new Point(12, 12);
+            PicTama.Location = new Point(0, 0);
             PicTama.Name = "PicTama";
             PicTama.Size = new Size(150, 150);
             PicTama.TabIndex = 0;
@@ -53,7 +53,7 @@
             // 
             // BtMenu
             // 
-            BtMenu.Location = new Point(168, 112);
+            BtMenu.Location = new Point(156, 100);
             BtMenu.Name = "BtMenu";
             BtMenu.Size = new Size(50, 50);
             BtMenu.TabIndex = 1;
@@ -66,6 +66,7 @@
             // 
             // TimeLife
             // 
+            TimeLife.Enabled = true;
             TimeLife.Interval = 1000;
             TimeLife.Tick += TimeLife_Tick;
             // 

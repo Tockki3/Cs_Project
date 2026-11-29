@@ -17,8 +17,14 @@ namespace DeskTama
             this.status = status;
             FormBorderStyle = FormBorderStyle.None;
             BackColor = Color.DarkGray;
+
+            //----------------------------------------------
+            ShowInTaskbar = false;
+            //----------------------------------------------
+
             menuUpdate();
         }
+
         public void menuUpdate()
         {
             pbHunger.Value = status.Hunger;

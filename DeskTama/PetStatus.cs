@@ -17,6 +17,8 @@ namespace DeskTama
         public int Age;
         public int EveStep;
 
+
+        //----------------------------------------------
         private void ClampStats()
         {
             Hunger = Math.Clamp(Hunger, 0, MaxHunger);
@@ -24,6 +26,8 @@ namespace DeskTama
             Clean = Math.Clamp(Clean, 0, MaxClean);
             Happy = Math.Clamp(Happy, 0, MaxHappy);
         }
+        //----------------------------------------------
+
 
         public void feed()
         {
@@ -97,15 +101,19 @@ namespace DeskTama
             Hunger -= 2;
             Fun -= 3;
             Clean -= 2;
+
             if(Hunger < 20 || Fun < 20 || Clean < 20)
             {
                 Happy -= 5;
             }
+
             else if (Hunger < 40 || Fun < 40 || Clean < 40)
             {
                 Happy -= 2;
             }
+
             ClampStats();
+
             if (Age >= 60)
             {
                 EveStep = 2;

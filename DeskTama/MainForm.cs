@@ -16,8 +16,12 @@ namespace DeskTama
             TransparencyKey = Color.DarkGray;
             petstatus = new PetStatus();
             menuform = new MenuForm(petstatus);
+
+            //----------------------------------------------
+            menuform.Owner = this;
+            //----------------------------------------------
+
             menuform.StartPosition = FormStartPosition.Manual;
-            menuform.menuUpdate();
         }
 
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
@@ -26,6 +30,8 @@ namespace DeskTama
             dragPoint = e.Location;
         }
 
+
+        //----------------------------------------------
         private void PicTama_MouseMove(object sender, MouseEventArgs e)
         {
             if (!isDragging)
@@ -48,6 +54,8 @@ namespace DeskTama
                 menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
             }
         }
+        //----------------------------------------------
+
 
         private void PicTama_MouseUp(object sender, MouseEventArgs e)
         {
@@ -67,6 +75,8 @@ namespace DeskTama
             timerMouse.Start();
         }
 
+
+        //----------------------------------------------
         private void BtMenu_MouseEnter(object sender, EventArgs e)
         {
             isMouseEnter = true;
@@ -79,6 +89,8 @@ namespace DeskTama
             isMouseEnter = false;
             timerMouse.Start();
         }
+        //----------------------------------------------
+
 
         private void BtMenu_Click(object sender, EventArgs e)
         {
@@ -96,6 +108,8 @@ namespace DeskTama
             }
         }
 
+
+        //----------------------------------------------
         private void timerMouse_Tick(object sender, EventArgs e)
         {
             if (!isMouseEnter)
@@ -104,6 +118,8 @@ namespace DeskTama
             }
             timerMouse.Stop();
         }
+        //----------------------------------------------
+
 
         private void TimeLife_Tick(object sender, EventArgs e)
         {
