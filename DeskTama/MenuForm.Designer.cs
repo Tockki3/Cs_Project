@@ -39,15 +39,14 @@
             pbHappy = new ProgressBar();
             laClean = new Label();
             laHappy = new Label();
-            groupBox1 = new GroupBox();
-            groupBox1.SuspendLayout();
+            btExit = new Button();
             SuspendLayout();
             // 
             // btFeed
             // 
-            btFeed.Location = new Point(12, 499);
+            btFeed.Location = new Point(12, 129);
             btFeed.Name = "btFeed";
-            btFeed.Size = new Size(75, 50);
+            btFeed.Size = new Size(50, 30);
             btFeed.TabIndex = 0;
             btFeed.Text = "Feed";
             btFeed.UseVisualStyleBackColor = true;
@@ -55,9 +54,9 @@
             // 
             // btPlay
             // 
-            btPlay.Location = new Point(93, 499);
+            btPlay.Location = new Point(68, 129);
             btPlay.Name = "btPlay";
-            btPlay.Size = new Size(75, 50);
+            btPlay.Size = new Size(50, 30);
             btPlay.TabIndex = 1;
             btPlay.Text = "Play";
             btPlay.UseVisualStyleBackColor = true;
@@ -66,7 +65,7 @@
             // laHunger
             // 
             laHunger.AutoSize = true;
-            laHunger.Location = new Point(6, 30);
+            laHunger.Location = new Point(12, 12);
             laHunger.Name = "laHunger";
             laHunger.Size = new Size(47, 15);
             laHunger.TabIndex = 2;
@@ -75,7 +74,7 @@
             // laFun
             // 
             laFun.AutoSize = true;
-            laFun.Location = new Point(6, 59);
+            laFun.Location = new Point(12, 42);
             laFun.Name = "laFun";
             laFun.Size = new Size(27, 15);
             laFun.TabIndex = 3;
@@ -83,23 +82,23 @@
             // 
             // pbHunger
             // 
-            pbHunger.Location = new Point(94, 22);
+            pbHunger.Location = new Point(132, 12);
             pbHunger.Name = "pbHunger";
             pbHunger.Size = new Size(100, 23);
             pbHunger.TabIndex = 4;
             // 
             // pbFun
             // 
-            pbFun.Location = new Point(94, 51);
+            pbFun.Location = new Point(132, 42);
             pbFun.Name = "pbFun";
             pbFun.Size = new Size(100, 23);
             pbFun.TabIndex = 5;
             // 
             // btWash
             // 
-            btWash.Location = new Point(181, 499);
+            btWash.Location = new Point(124, 129);
             btWash.Name = "btWash";
-            btWash.Size = new Size(75, 50);
+            btWash.Size = new Size(50, 30);
             btWash.TabIndex = 6;
             btWash.Text = "Wash";
             btWash.UseVisualStyleBackColor = true;
@@ -107,14 +106,14 @@
             // 
             // pbClean
             // 
-            pbClean.Location = new Point(94, 80);
+            pbClean.Location = new Point(132, 71);
             pbClean.Name = "pbClean";
             pbClean.Size = new Size(100, 23);
             pbClean.TabIndex = 7;
             // 
             // pbHappy
             // 
-            pbHappy.Location = new Point(94, 109);
+            pbHappy.Location = new Point(132, 100);
             pbHappy.Name = "pbHappy";
             pbHappy.Size = new Size(100, 23);
             pbHappy.TabIndex = 8;
@@ -122,7 +121,7 @@
             // laClean
             // 
             laClean.AutoSize = true;
-            laClean.Location = new Point(6, 88);
+            laClean.Location = new Point(12, 71);
             laClean.Name = "laClean";
             laClean.Size = new Size(37, 15);
             laClean.TabIndex = 9;
@@ -131,43 +130,44 @@
             // laHappy
             // 
             laHappy.AutoSize = true;
-            laHappy.Location = new Point(6, 117);
+            laHappy.Location = new Point(12, 100);
             laHappy.Name = "laHappy";
             laHappy.Size = new Size(42, 15);
             laHappy.TabIndex = 10;
             laHappy.Text = "Happy";
             // 
-            // groupBox1
+            // btExit
             // 
-            groupBox1.Controls.Add(laHunger);
-            groupBox1.Controls.Add(pbHappy);
-            groupBox1.Controls.Add(laHappy);
-            groupBox1.Controls.Add(pbClean);
-            groupBox1.Controls.Add(laClean);
-            groupBox1.Controls.Add(laFun);
-            groupBox1.Controls.Add(pbFun);
-            groupBox1.Controls.Add(pbHunger);
-            groupBox1.Location = new Point(12, 250);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(393, 200);
-            groupBox1.TabIndex = 11;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "groupBox1";
+            btExit.Location = new Point(180, 129);
+            btExit.Name = "btExit";
+            btExit.Size = new Size(50, 30);
+            btExit.TabIndex = 11;
+            btExit.Text = "Exit";
+            btExit.UseVisualStyleBackColor = true;
+            btExit.Click += btExit_Click;
             // 
             // MenuForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(434, 561);
-            Controls.Add(groupBox1);
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(244, 171);
+            Controls.Add(btExit);
+            Controls.Add(laHunger);
+            Controls.Add(pbHappy);
             Controls.Add(btWash);
+            Controls.Add(laHappy);
             Controls.Add(btPlay);
+            Controls.Add(pbClean);
             Controls.Add(btFeed);
+            Controls.Add(pbHunger);
+            Controls.Add(laClean);
+            Controls.Add(pbFun);
+            Controls.Add(laFun);
             Name = "MenuForm";
             Text = "MenuForm";
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -183,6 +183,6 @@
         private ProgressBar pbHappy;
         private Label laClean;
         private Label laHappy;
-        private GroupBox groupBox1;
+        private Button btExit;
     }
 }

@@ -102,12 +102,27 @@ namespace DeskTama
             Fun -= 3;
             Clean -= 2;
 
-            if(Hunger < 20 || Fun < 20 || Clean < 20)
+            if(Hunger < 20)
             {
                 Happy -= 5;
             }
-
-            else if (Hunger < 40 || Fun < 40 || Clean < 40)
+            else if (Hunger < 40)
+            {
+                Happy -= 2;
+            }
+            if (Fun < 20)
+            {
+                Happy -= 5;
+            }
+            else if (Fun < 40)
+            {
+                Happy -= 2;
+            }
+            if (Clean < 20)
+            {
+                Happy -= 5;
+            }
+            else if (Clean < 40)
             {
                 Happy -= 2;
             }

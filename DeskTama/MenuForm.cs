@@ -16,7 +16,6 @@ namespace DeskTama
             InitializeComponent();
             this.status = status;
             FormBorderStyle = FormBorderStyle.None;
-            BackColor = Color.DarkGray;
 
             //----------------------------------------------
             ShowInTaskbar = false;
@@ -49,6 +48,11 @@ namespace DeskTama
         {
             status.wash();
             menuUpdate();
+        }
+
+        private void btExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

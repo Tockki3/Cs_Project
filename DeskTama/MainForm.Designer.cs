@@ -52,12 +52,16 @@
             // 
             // BtMenu
             // 
+            BtMenu.BackColor = Color.WhiteSmoke;
+            BtMenu.FlatAppearance.BorderSize = 0;
+            BtMenu.FlatStyle = FlatStyle.System;
+            BtMenu.Font = new Font("맑은 고딕", 9F, FontStyle.Bold, GraphicsUnit.Point, 129);
             BtMenu.Location = new Point(156, 100);
             BtMenu.Name = "BtMenu";
             BtMenu.Size = new Size(50, 50);
             BtMenu.TabIndex = 1;
             BtMenu.Text = "MENU";
-            BtMenu.UseVisualStyleBackColor = true;
+            BtMenu.UseVisualStyleBackColor = false;
             BtMenu.Visible = false;
             BtMenu.Click += BtMenu_Click;
             BtMenu.MouseEnter += BtMenu_MouseEnter;
