@@ -125,6 +125,18 @@ namespace DeskTama
         {
             petstatus.timeUpdate();
             menuform.menuUpdate();
+            if (petstatus.EveStep == 0)
+            {
+                PicTama.BackgroundImage = Properties.Resources.알;
+            }
+            else if (petstatus.EveStep == 1)
+            {
+                PicTama.BackgroundImage = Properties.Resources.애기1;
+            }
+            else if (petstatus.EveStep == 2)
+            {
+                PicTama.BackgroundImage = Properties.Resources.어른1;
+            }
         }
     }
 }

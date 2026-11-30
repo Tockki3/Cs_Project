@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             PicTama = new PictureBox();
             BtMenu = new Button();
             TimeLife = new System.Windows.Forms.Timer(components);
@@ -39,7 +38,7 @@
             // 
             // PicTama
             // 
-            PicTama.BackgroundImage = (Image)resources.GetObject("PicTama.BackgroundImage");
+            PicTama.BackgroundImage = Properties.Resources.알;
             PicTama.Location = new Point(0, 0);
             PicTama.Name = "PicTama";
             PicTama.Size = new Size(150, 150);

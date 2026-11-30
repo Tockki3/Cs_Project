@@ -68,18 +68,18 @@
             laHunger.AutoSize = true;
             laHunger.Location = new Point(6, 30);
             laHunger.Name = "laHunger";
-            laHunger.Size = new Size(32, 15);
+            laHunger.Size = new Size(47, 15);
             laHunger.TabIndex = 2;
-            laHunger.Text = "Feed";
+            laHunger.Text = "Hunger";
             // 
             // laFun
             // 
             laFun.AutoSize = true;
             laFun.Location = new Point(6, 59);
             laFun.Name = "laFun";
-            laFun.Size = new Size(29, 15);
+            laFun.Size = new Size(27, 15);
             laFun.TabIndex = 3;
-            laFun.Text = "Play";
+            laFun.Text = "Fun";
             // 
             // pbHunger
             // 
@@ -124,9 +124,9 @@
             laClean.AutoSize = true;
             laClean.Location = new Point(6, 88);
             laClean.Name = "laClean";
-            laClean.Size = new Size(36, 15);
+            laClean.Size = new Size(37, 15);
             laClean.TabIndex = 9;
-            laClean.Text = "Wash";
+            laClean.Text = "Clean";
             // 
             // laHappy
             // 
