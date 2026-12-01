@@ -19,7 +19,7 @@ namespace DeskTama
 
             //----------------------------------------------
             menuform.Owner = this;
-            //----------------------------------------------a
+            //----------------------------------------------
 
             menuform.StartPosition = FormStartPosition.Manual;
         }
