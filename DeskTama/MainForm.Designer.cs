@@ -81,7 +81,7 @@
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(393, 377);
             Controls.Add(BtMenu);
             Controls.Add(PicTama);
