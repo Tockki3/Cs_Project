@@ -40,6 +40,7 @@
             laClean = new Label();
             laHappy = new Label();
             btExit = new Button();
+            btReset = new Button();
             SuspendLayout();
             // 
             // btFeed
@@ -65,7 +66,7 @@
             // laHunger
             // 
             laHunger.AutoSize = true;
-            laHunger.Location = new Point(12, 12);
+            laHunger.Location = new Point(12, 13);
             laHunger.Name = "laHunger";
             laHunger.Size = new Size(47, 15);
             laHunger.TabIndex = 2;
@@ -82,14 +83,14 @@
             // 
             // pbHunger
             // 
-            pbHunger.Location = new Point(132, 12);
+            pbHunger.Location = new Point(186, 13);
             pbHunger.Name = "pbHunger";
             pbHunger.Size = new Size(100, 23);
             pbHunger.TabIndex = 4;
             // 
             // pbFun
             // 
-            pbFun.Location = new Point(132, 42);
+            pbFun.Location = new Point(186, 42);
             pbFun.Name = "pbFun";
             pbFun.Size = new Size(100, 23);
             pbFun.TabIndex = 5;
@@ -106,14 +107,14 @@
             // 
             // pbClean
             // 
-            pbClean.Location = new Point(132, 71);
+            pbClean.Location = new Point(186, 71);
             pbClean.Name = "pbClean";
             pbClean.Size = new Size(100, 23);
             pbClean.TabIndex = 7;
             // 
             // pbHappy
             // 
-            pbHappy.Location = new Point(132, 100);
+            pbHappy.Location = new Point(186, 100);
             pbHappy.Name = "pbHappy";
             pbHappy.Size = new Size(100, 23);
             pbHappy.TabIndex = 8;
@@ -146,11 +147,22 @@
             btExit.UseVisualStyleBackColor = true;
             btExit.Click += btExit_Click;
             // 
+            // btReset
+            // 
+            btReset.Location = new Point(236, 129);
+            btReset.Name = "btReset";
+            btReset.Size = new Size(50, 30);
+            btReset.TabIndex = 12;
+            btReset.Text = "Reset";
+            btReset.UseVisualStyleBackColor = true;
+            btReset.Click += btReset_Click;
+            // 
             // MenuForm
             // 
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(244, 171);
+            ClientSize = new Size(304, 171);
+            Controls.Add(btReset);
             Controls.Add(btExit);
             Controls.Add(laHunger);
             Controls.Add(pbHappy);
@@ -183,5 +195,6 @@
         private Label laClean;
         private Label laHappy;
         private Button btExit;
+        private Button btReset;
     }
 }

@@ -14,6 +14,7 @@ namespace DeskTama
             FormBorderStyle = FormBorderStyle.None;
             BackColor = Color.DarkGray;
             TransparencyKey = Color.DarkGray;
+            TopMost = true; ;
             petsys = new PetSys();
             menuform = new MenuForm(petsys);
             menuform.Owner = this;
@@ -120,7 +121,14 @@ namespace DeskTama
             }
             else if (petsys.status.EveStep == 1)
             {
-                PicTama.BackgroundImage = Properties.Resources.애기1;
+                if(petsys.status.RouteBad)
+                {
+                    PicTama.BackgroundImage = Properties.Resources.애기2;
+                }
+                else
+                {
+                    PicTama.BackgroundImage = Properties.Resources.애기1;
+                }
             }
             else if (petsys.status.EveStep == 2)
             {

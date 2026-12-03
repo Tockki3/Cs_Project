@@ -26,10 +26,10 @@ namespace DeskTama
 
         public void menuUpdate()
         {
-            pbHunger.Value = status.Hunger;
-            pbFun.Value = status.Fun;
-            pbClean.Value = status.Clean;
-            pbHappy.Value = status.Happy;
+            pbHunger.Value = status.status.Hunger;
+            pbFun.Value = status.status.Fun;
+            pbClean.Value = status.status.Clean;
+            pbHappy.Value = status.status.Happy;
         }
 
         private void btFeed_Click(object sender, EventArgs e)
@@ -53,6 +53,11 @@ namespace DeskTama
         private void btExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void btReset_Click(object sender, EventArgs e)
+        {
+            status.Reset();
         }
     }
 }
