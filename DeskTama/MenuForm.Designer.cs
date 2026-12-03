@@ -148,8 +148,7 @@
             // 
             // MenuForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(244, 171);
             Controls.Add(btExit);

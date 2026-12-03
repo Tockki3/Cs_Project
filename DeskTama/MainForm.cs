@@ -7,21 +7,18 @@ namespace DeskTama
         bool isClicked = false;
         Point dragPoint;
         MenuForm menuform;
-        PetStatus petstatus;
+        PetSys petsys;
         public MainForm()
         {
             InitializeComponent();
             FormBorderStyle = FormBorderStyle.None;
             BackColor = Color.DarkGray;
             TransparencyKey = Color.DarkGray;
-            petstatus = new PetStatus();
-            menuform = new MenuForm(petstatus);
-
-            //----------------------------------------------
+            petsys = new PetSys();
+            menuform = new MenuForm(petsys);
             menuform.Owner = this;
-            //----------------------------------------------
-
             menuform.StartPosition = FormStartPosition.Manual;
+            petsys.Load();
         }
 
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
@@ -75,8 +72,6 @@ namespace DeskTama
             timerMouse.Start();
         }
 
-
-        //----------------------------------------------
         private void BtMenu_MouseEnter(object sender, EventArgs e)
         {
             isMouseEnter = true;
@@ -89,8 +84,6 @@ namespace DeskTama
             isMouseEnter = false;
             timerMouse.Start();
         }
-        //----------------------------------------------
-
 
         private void BtMenu_Click(object sender, EventArgs e)
         {
@@ -108,8 +101,6 @@ namespace DeskTama
             }
         }
 
-
-        //----------------------------------------------
         private void timerMouse_Tick(object sender, EventArgs e)
         {
             if (!isMouseEnter)
@@ -118,25 +109,28 @@ namespace DeskTama
             }
             timerMouse.Stop();
         }
-        //----------------------------------------------
-
 
         private void TimeLife_Tick(object sender, EventArgs e)
         {
-            petstatus.timeUpdate();
+            petsys.timeUpdate();
             menuform.menuUpdate();
-            if (petstatus.EveStep == 0)
+            if (petsys.status.EveStep == 0)
             {
                 PicTama.BackgroundImage = Properties.Resources.알;
             }
-            else if (petstatus.EveStep == 1)
+            else if (petsys.status.EveStep == 1)
             {
                 PicTama.BackgroundImage = Properties.Resources.애기1;
             }
-            else if (petstatus.EveStep == 2)
+            else if (petsys.status.EveStep == 2)
             {
                 PicTama.BackgroundImage = Properties.Resources.어른1;
             }
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            petsys.Save();
         }
     }
 }

@@ -10,8 +10,8 @@ namespace DeskTama
 {
     public partial class MenuForm : Form
     {
-        PetStatus status;
-        public MenuForm(PetStatus status)
+        PetSys status;
+        public MenuForm(PetSys status)
         {
             InitializeComponent();
             this.status = status;
