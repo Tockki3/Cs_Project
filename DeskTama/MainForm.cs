@@ -16,10 +16,10 @@ namespace DeskTama
             TransparencyKey = Color.DarkGray;
             TopMost = true; ;
             petsys = new PetSys();
+            petsys.Load();
             menuform = new MenuForm(petsys);
             menuform.Owner = this;
             menuform.StartPosition = FormStartPosition.Manual;
-            petsys.Load();
         }
 
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
