@@ -81,7 +81,7 @@
             // MainForm
             // 
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(393, 377);
+            ClientSize = new Size(209, 151);
             Controls.Add(BtMenu);
             Controls.Add(PicTama);
             Name = "MainForm";

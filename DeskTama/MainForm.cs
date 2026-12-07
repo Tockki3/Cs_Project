@@ -8,6 +8,7 @@ namespace DeskTama
         Point dragPoint;
         MenuForm menuform;
         PetSys petsys;
+        PetDexSys petdexsys;
         public MainForm()
         {
             InitializeComponent();
@@ -16,10 +17,13 @@ namespace DeskTama
             TransparencyKey = Color.DarkGray;
             TopMost = true; ;
             petsys = new PetSys();
+            petdexsys = new PetDexSys();
             menuform = new MenuForm(petsys);
             menuform.Owner = this;
             menuform.StartPosition = FormStartPosition.Manual;
             petsys.Load();
+            petdexsys.Load();
+            Image_Load();
         }
 
         private void PicTama_MouseDown(object sender, MouseEventArgs e)
@@ -115,30 +119,48 @@ namespace DeskTama
         {
             petsys.timeUpdate();
             menuform.menuUpdate();
+            Image_Load();
+        }
+
+        private void Image_Load()
+        {
             if (petsys.status.EveStep == 0)
             {
                 PicTama.BackgroundImage = Properties.Resources.알;
+                petdexsys.Dex.Egg = true;
             }
             else if (petsys.status.EveStep == 1)
             {
-                if(petsys.status.RouteBad)
+                if (petsys.status.RouteBad)
                 {
                     PicTama.BackgroundImage = Properties.Resources.애기2;
+                    petdexsys.Dex.Baby2 = true;
                 }
                 else
                 {
                     PicTama.BackgroundImage = Properties.Resources.애기1;
+                    petdexsys.Dex.Baby1 = true;
                 }
             }
             else if (petsys.status.EveStep == 2)
             {
-                PicTama.BackgroundImage = Properties.Resources.어른1;
+                if (petsys.status.RouteBad)
+                {
+                    PicTama.BackgroundImage = Properties.Resources.어른2;
+                    petdexsys.Dex.Adult2 = true;
+                }
+                else
+                {
+                    PicTama.BackgroundImage = Properties.Resources.어른1;
+                    petdexsys.Dex.Adult1 = true;
+                }
             }
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             petsys.Save();
+            petdexsys.Save();
         }
     }
 }

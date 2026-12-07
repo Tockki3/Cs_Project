@@ -139,7 +139,7 @@
             // 
             // btExit
             // 
-            btExit.Location = new Point(180, 129);
+            btExit.Location = new Point(236, 129);
             btExit.Name = "btExit";
             btExit.Size = new Size(50, 30);
             btExit.TabIndex = 11;
@@ -149,7 +149,7 @@
             // 
             // btReset
             // 
-            btReset.Location = new Point(236, 129);
+            btReset.Location = new Point(180, 129);
             btReset.Name = "btReset";
             btReset.Size = new Size(50, 30);
             btReset.TabIndex = 12;

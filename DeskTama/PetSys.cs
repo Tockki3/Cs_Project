@@ -11,15 +11,12 @@ namespace DeskTama
         {
             public int Hunger { get; set; } = 50;
             public int MaxHunger { get; set; } = 100;
-            public int FeedCount { get; set; } = 0;
 
             public int Fun { get; set; } = 50;
             public int MaxFun { get; set; } = 100;
-            public int PlayCount { get; set; } = 0;
 
             public int Clean { get; set; } = 50;
             public int MaxClean { get; set; } = 100;
-            public int WashCount { get; set; } = 0;
 
             public int Happy { get; set; } = 50;
             public int MaxHappy { get; set; } = 100;
@@ -30,9 +27,9 @@ namespace DeskTama
             public int BadCount { get; set; } = 0;
             public bool RouteBad { get; set; } = false;
         }
-        private static string docDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        private static DirectoryInfo dirInfo = Directory.CreateDirectory(Path.Combine(docDirectory, "DeskTama"));
-        private static readonly string ProjectDirectory = dirInfo.FullName;
+        public static string docDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        public static DirectoryInfo dirInfo = Directory.CreateDirectory(Path.Combine(docDirectory, "DeskTama"));
+        public static readonly string ProjectDirectory = dirInfo.FullName;
         public PetStatus status { get; set; } = new PetStatus();
 
 
@@ -49,7 +46,6 @@ namespace DeskTama
 
         public void feed()
         {
-            status.FeedCount++;
             if (status.Hunger < 20)
             {
                 status.Hunger += 20;
@@ -73,7 +69,6 @@ namespace DeskTama
 
         public void play()
         {
-            status.PlayCount++;
             if (status.Fun < 20)
             {
                 status.Fun += 20;
@@ -99,7 +94,6 @@ namespace DeskTama
 
         public void wash()
         {
-            status.WashCount++;
             if (status.Clean < 20)
             {
                 status.Clean += 20;
@@ -186,13 +180,10 @@ namespace DeskTama
             statusOutput += $"  <Pet>\n";
             statusOutput += $"    <Hunger>{status.Hunger}</Hunger>\n";
             statusOutput += $"    <MaxHunger>{status.MaxHunger}</MaxHunger>\n";
-            statusOutput += $"    <FeedCount>{status.FeedCount}</FeedCount>\n";
             statusOutput += $"    <Fun>{status.Fun}</Fun>\n";
             statusOutput += $"    <MaxFun>{status.MaxFun}</MaxFun>\n";
-            statusOutput += $"    <PlayCount>{status.PlayCount}</PlayCount>\n";
             statusOutput += $"    <Clean>{status.Clean}</Clean>\n";
             statusOutput += $"    <MaxClean>{status.MaxClean}</MaxClean>\n";
-            statusOutput += $"    <WashCount>{status.WashCount}</WashCount>\n";
             statusOutput += $"    <Happy>{status.Happy}</Happy>\n";
             statusOutput += $"    <MaxHappy>{status.MaxHappy}</MaxHappy>\n";
             statusOutput += $"    <Age>{status.Age}</Age>\n";
@@ -223,6 +214,7 @@ namespace DeskTama
                               MaxHappy = (int)item.Element("MaxHappy"),
                               Age = (int)item.Element("Age"),
                               EveStep = (int)item.Element("EveStep"),
+                              BadCount = (int)item.Element("BadCount"),
                               RouteBad = (bool)item.Element("RouteBad")
                           }).FirstOrDefault();
             }

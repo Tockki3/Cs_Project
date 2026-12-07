@@ -22,6 +22,7 @@ namespace DeskTama
             //----------------------------------------------
 
             menuUpdate();
+            TopMost = true;
         }
 
         public void menuUpdate()
