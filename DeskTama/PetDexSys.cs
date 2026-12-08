@@ -50,7 +50,7 @@ namespace DeskTama
             }
             catch (Exception ex)
             {
-                Save();
+                Save(); 
             }
         }
     }
