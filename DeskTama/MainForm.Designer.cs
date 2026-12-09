@@ -33,6 +33,7 @@
             BtMenu = new Button();
             TimeLife = new System.Windows.Forms.Timer(components);
             timerMouse = new System.Windows.Forms.Timer(components);
+            BtDex = new Button();
             ((System.ComponentModel.ISupportInitialize)PicTama).BeginInit();
             SuspendLayout();
             // 
@@ -78,10 +79,28 @@
             timerMouse.Interval = 200;
             timerMouse.Tick += timerMouse_Tick;
             // 
+            // BtDex
+            // 
+            BtDex.BackColor = Color.WhiteSmoke;
+            BtDex.FlatAppearance.BorderSize = 0;
+            BtDex.FlatStyle = FlatStyle.System;
+            BtDex.Font = new Font("맑은 고딕", 9F, FontStyle.Bold, GraphicsUnit.Point, 129);
+            BtDex.Location = new Point(156, 44);
+            BtDex.Name = "BtDex";
+            BtDex.Size = new Size(50, 50);
+            BtDex.TabIndex = 2;
+            BtDex.Text = "DEX";
+            BtDex.UseVisualStyleBackColor = false;
+            BtDex.Visible = false;
+            BtDex.Click += BtDex_Click;
+            BtDex.MouseEnter += BtMenu_MouseEnter;
+            BtDex.MouseLeave += BtMenu_MouseLeave;
+            // 
             // MainForm
             // 
             AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(209, 151);
+            Controls.Add(BtDex);
             Controls.Add(BtMenu);
             Controls.Add(PicTama);
             Name = "MainForm";
@@ -97,5 +116,6 @@
         private Button BtMenu;
         private System.Windows.Forms.Timer TimeLife;
         private System.Windows.Forms.Timer timerMouse;
+        private Button BtDex;
     }
 }

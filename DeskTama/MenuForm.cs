@@ -16,13 +16,7 @@ namespace DeskTama
             InitializeComponent();
             this.status = status;
             FormBorderStyle = FormBorderStyle.None;
-
-            //----------------------------------------------
-            ShowInTaskbar = false;
-            //----------------------------------------------
-
             menuUpdate();
-            TopMost = true;
         }
 
         public void menuUpdate()
@@ -59,6 +53,11 @@ namespace DeskTama
         private void btReset_Click(object sender, EventArgs e)
         {
             status.Reset();
+        }
+
+        private void BtMenu_MouseLeave(object sender, EventArgs e)
+        {
+
         }
     }
 }

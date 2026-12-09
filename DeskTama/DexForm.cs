@@ -5,14 +5,18 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace DeskTama
 {
     public partial class DexForm : Form
     {
-        public DexForm()
+        PetDexSys dex;
+        public DexForm(PetDexSys dex)
         {
             InitializeComponent();
+            this.dex = dex;
+            FormBorderStyle = FormBorderStyle.None;
         }
     }
 }

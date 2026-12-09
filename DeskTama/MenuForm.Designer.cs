@@ -176,7 +176,9 @@
             Controls.Add(pbFun);
             Controls.Add(laFun);
             Name = "MenuForm";
+            ShowInTaskbar = false;
             Text = "MenuForm";
+            TopMost = true;
             ResumeLayout(false);
             PerformLayout();
         }

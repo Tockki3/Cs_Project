@@ -4,9 +4,11 @@ namespace DeskTama
     {
         bool isDragging = false;
         bool isMouseEnter = false;
-        bool isClicked = false;
+        bool isClickedMenu = false;
+        bool isClickedDex = false;
         Point dragPoint;
         MenuForm menuform;
+        DexForm dexform;
         PetSys petsys;
         PetDexSys petdexsys;
         public MainForm()
@@ -21,6 +23,9 @@ namespace DeskTama
             menuform = new MenuForm(petsys);
             menuform.Owner = this;
             menuform.StartPosition = FormStartPosition.Manual;
+            dexform = new DexForm(petdexsys);
+            dexform.Owner = this;
+            dexform.StartPosition = FormStartPosition.Manual;
             petsys.Load();
             petdexsys.Load();
             Image_Load();
@@ -51,7 +56,7 @@ namespace DeskTama
 
             Location = new Point(newX, newY);
 
-            if (isClicked)
+            if (isClickedMenu)
             {
                 menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
             }
@@ -69,6 +74,7 @@ namespace DeskTama
             isMouseEnter = true;
             timerMouse.Stop();
             BtMenu.Visible = true;
+            BtDex.Visible = true;
         }
 
         private void PicTama_MouseLeave(object sender, EventArgs e)
@@ -82,6 +88,7 @@ namespace DeskTama
             isMouseEnter = true;
             timerMouse.Stop();
             BtMenu.Visible = true;
+            BtDex.Visible = true;
         }
 
         private void BtMenu_MouseLeave(object sender, EventArgs e)
@@ -92,17 +99,17 @@ namespace DeskTama
 
         private void BtMenu_Click(object sender, EventArgs e)
         {
-            if (isClicked)
+            if (isClickedMenu)
             {
                 menuform.Hide();
-                isClicked = false;
+                isClickedMenu = false;
 
             }
             else
             {
                 menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
                 menuform.Show();
-                isClicked = true;
+                isClickedMenu = true;
             }
         }
 
@@ -111,6 +118,7 @@ namespace DeskTama
             if (!isMouseEnter)
             {
                 BtMenu.Visible = false;
+                BtDex.Visible = false;
             }
             timerMouse.Stop();
         }
@@ -161,6 +169,22 @@ namespace DeskTama
         {
             petsys.Save();
             petdexsys.Save();
+        }
+
+        private void BtDex_Click(object sender, EventArgs e)
+        {
+            if (isClickedDex)
+            {
+                dexform.Hide();
+                isClickedDex = false;
+
+            }
+            else
+            {
+                dexform.Location = new Point(this.Left - dexform.Width / 2 + PicTama.Width / 2, this.Top - dexform.Height);
+                dexform.Show();
+                isClickedDex = true;
+            }
         }
     }
 }
