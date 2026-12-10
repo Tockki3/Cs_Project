@@ -60,6 +60,10 @@ namespace DeskTama
             {
                 menuform.Location = new Point(this.Left - menuform.Width / 2 + PicTama.Width / 2, this.Top - menuform.Height);
             }
+            if (isClickedDex)
+            {
+                dexform.Location = new Point(this.Left - dexform.Width / 2 + PicTama.Width / 2, this.Top - dexform.Height);
+            }
         }
         //----------------------------------------------
 
